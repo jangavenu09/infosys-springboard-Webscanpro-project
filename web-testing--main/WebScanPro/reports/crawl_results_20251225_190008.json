@@ -1,0 +1,162 @@
+{
+    "target": "https://alliance.blackboard.com/ultra/course",
+    "domain": "alliance.blackboard.com",
+    "crawl_depth": 2,
+    "statistics": {
+        "pages_crawled": 4,
+        "links_discovered": 4,
+        "forms_discovered": 3
+    },
+    "visited_urls": [
+        "https://alliance.blackboard.com/auth-saml/saml/login?apId=_6_1&redirectUrl=https%3A%2F%2Falliance.blackboard.com%2Fultra%2Fcourse",
+        "https://alliance.blackboard.com/ultra/course",
+        "https://alliance.blackboard.com/webapps/blackboard/password",
+        "https://alliance.blackboard.com/webapps/login/?action=guest_login&new_loc=/ultra/catalog"
+    ],
+    "discovered_links": [
+        "https://alliance.blackboard.com/auth-saml/saml/login?apId=_6_1&redirectUrl=https%3A%2F%2Falliance.blackboard.com%2Fultra%2Fcourse",
+        "https://alliance.blackboard.com/ultra/course",
+        "https://alliance.blackboard.com/webapps/blackboard/password",
+        "https://alliance.blackboard.com/webapps/login/?action=guest_login&new_loc=/ultra/catalog"
+    ],
+    "discovered_forms": [
+        {
+            "url": "https://alliance.blackboard.com/ultra/course",
+            "form_index": 0,
+            "method": "post",
+            "action": "https://alliance.blackboard.com/webapps/portal/execute/changeLocale",
+            "inputs": [
+                {
+                    "name": "target",
+                    "type": "hidden",
+                    "value": "/webapps/login/?action=login",
+                    "tag": "input"
+                }
+            ]
+        },
+        {
+            "url": "https://alliance.blackboard.com/ultra/course",
+            "form_index": 1,
+            "method": "post",
+            "action": "https://alliance.blackboard.com/webapps/login/",
+            "inputs": [
+                {
+                    "name": "user_id",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "password",
+                    "type": "password",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "login",
+                    "type": "submit",
+                    "value": "Sign In",
+                    "tag": "input"
+                },
+                {
+                    "name": "secondaryAuthToken",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "showMFARegistration",
+                    "type": "hidden",
+                    "value": "$showMFARegistration",
+                    "tag": "input"
+                },
+                {
+                    "name": "showMFAVerification",
+                    "type": "hidden",
+                    "value": "$showMFAVerification",
+                    "tag": "input"
+                },
+                {
+                    "name": "showMFASuccessFul",
+                    "type": "hidden",
+                    "value": "$showMFASuccessFul",
+                    "tag": "input"
+                },
+                {
+                    "name": "action",
+                    "type": "hidden",
+                    "value": "login",
+                    "tag": "input"
+                },
+                {
+                    "name": "new_loc",
+                    "type": "hidden",
+                    "value": "/ultra/course",
+                    "tag": "input"
+                },
+                {
+                    "name": "blackboard.platform.security.NonceUtil.nonce.ajax",
+                    "type": "hidden",
+                    "value": "b412c2b7-1dd5-435e-9a44-fbdd6fc221b1",
+                    "tag": "input"
+                }
+            ]
+        },
+        {
+            "url": "https://alliance.blackboard.com/webapps/blackboard/password",
+            "form_index": 0,
+            "method": "post",
+            "action": "https://alliance.blackboard.com/webapps/blackboard/password?action=select",
+            "inputs": [
+                {
+                    "name": "search_firstname",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "search_lastname",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "search_userid",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "search_firstname1",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "search_lastname1",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "search_email",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "bottom_Cancel",
+                    "type": "button",
+                    "value": "Cancel",
+                    "tag": "input"
+                },
+                {
+                    "name": "bottom_Submit",
+                    "type": "submit",
+                    "value": "Submit",
+                    "tag": "input"
+                }
+            ]
+        }
+    ]
+}
