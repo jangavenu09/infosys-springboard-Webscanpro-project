@@ -1,241 +1,239 @@
 # WebScanPro 🔒
 
-**Automated Web Application Security Testing Tool**
-
-A comprehensive Python-based security scanning tool designed to identify common web vulnerabilities including SQL Injection, Cross-Site Scripting (XSS), Broken Authentication, and Insecure Direct Object References (IDOR).
+Automated Web Application Security Testing Tool — a modular, Python-based scanner for discovering common web vulnerabilities such as SQL Injection (SQLi), Cross‑Site Scripting (XSS), Broken Authentication, and Insecure Direct Object References (IDOR).
 
 ---
 
-## 📋 Project Overview
+## Table of Contents
 
-WebScanPro is an internship project aimed at building a modular, extensible web application security scanner. The tool automates vulnerability detection against intentionally vulnerable applications like DVWA and OWASP Juice Shop.
-
-### Target Vulnerabilities
-- ✅ SQL Injection (SQLi)
-- ✅ Cross-Site Scripting (XSS)
-- ✅ Broken Authentication
-- ✅ Insecure Direct Object References (IDOR)
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [Basic Usage](#basic-usage)
+  - [Advanced Options](#advanced-options)
+  - [Command Line Arguments](#command-line-arguments)
+- [Modules & Documentation](#modules--documentation)
+- [Reports](#reports)
+- [Recommended Testing Targets](#recommended-testing-targets)
+- [Development Timeline & Status](#development-timeline--status)
+- [Contributing](#contributing)
+- [Legal Disclaimer](#legal-disclaimer)
+- [License](#license)
+- [Author & Contact](#author--contact)
+- [Acknowledgments & Resources](#acknowledgments--resources)
 
 ---
 
-## 🏗️ Project Structure
+## Project Overview
+
+WebScanPro is an internship project that provides a flexible, extensible CLI tool to automate security testing against intentionally vulnerable applications (DVWA, OWASP Juice Shop, etc.). The scanner focuses on discoverable web inputs and automates a number of detection techniques for common vulnerability classes.
+
+---
+
+## Features
+
+- Crawling and form discovery with configurable depth
+- SQL Injection detection (error-based, boolean blind, time-based)
+- Reflected XSS scanning with context-aware payloads
+- Authentication security testing (default creds, session management, brute-force checks)
+- IDOR and access control testing (horizontal escalation, path traversal, forced browsing)
+- Report generation (HTML, PDF, JSON)
+- Configurable rate-limiting, verbose mode, and modular architecture for extensibility
+
+---
+
+## Project Structure
 
 ```
 WebScanPro/
 ├── modules/
-│   ├── crawler.py       # Web crawler and form discovery
-│   ├── sql_inj.py       # SQL Injection testing module
-│   ├── xss_scanner.py   # XSS vulnerability scanner
-│   ├── auth_test.py     # Authentication testing
-│   └── access_ctrl.py   # IDOR and access control testing
-├── reports/             # Generated security reports (HTML/PDF)
-├── README.md            # Project documentation
-├── requirements.txt     # Python dependencies
-├── .gitignore          # Git ignore rules
-└── main.py             # Application entry point
+│   ├── crawler.py
+│   ├── sql_inj.py
+│   ├── xss_scanner.py
+│   ├── auth_test.py
+│   └── access_ctrl.py
+├── reports/
+├── README.md
+├── requirements.txt
+├── .gitignore
+└── main.py
 ```
+
+Each module is designed to be reusable and to accept crawler output (JSON) as input when applicable.
 
 ---
 
-## 🚀 Installation & Setup
+## Requirements
 
-### Prerequisites
-- Python 3.8 or higher
-- pip package manager
-- Git (for version control)
+- Python 3.8+
+- pip
+- (Optional) virtualenv / venv
 
-### Installation Steps
+Example dependencies (see requirements.txt):
+- requests
+- beautifulsoup4
+- lxml
+- reportlab
 
-1. **Clone the repository**
+---
+
+## Installation
+
+1. Clone the repository
    ```bash
-   git clone https://github.com/yourusername/WebScanPro.git
+   git clone https://github.com/jangavenu09/WebScanPro.git
    cd WebScanPro
    ```
 
-2. **Create a virtual environment (recommended)**
+2. Create and activate a virtual environment (recommended)
    ```bash
    python -m venv venv
-   
-   # On Windows
+   # Windows
    venv\Scripts\activate
-   
-   # On Linux/Mac
+   # macOS / Linux
    source venv/bin/activate
    ```
 
-3. **Install dependencies**
+3. Install dependencies
    ```bash
    pip install -r requirements.txt
    ```
 
 ---
 
-## 💻 Usage
+## Usage
 
-### Basic Usage
-
+Basic usage:
 ```bash
 python main.py --url https://target-website.com
 ```
 
-### Advanced Options
-
+Advanced usage examples:
 ```bash
-# Crawl and scan for all vulnerabilities
+# Crawl and scan all vulnerability types
 python main.py --url https://target-website.com --scan-all
 
-# Scan specific vulnerability types
+# Scan only for SQLi and XSS
 python main.py --url https://target-website.com --sqli --xss
 
-# Generate detailed report
-python main.py --url https://target-website.com --report html
+# Generate an HTML report
+python main.py --url https://target-website.com --scan-all --report html
 ```
 
-### Command Line Arguments
-
-| Argument | Description | Example |
-|----------|-------------|---------|
-| `--url` | Target URL to scan | `--url https://example.com` |
-| `--crawl` | Enable web crawling | `--crawl` |
-| `--sqli` | Test for SQL Injection | `--sqli` |
-| `--xss` | Test for XSS vulnerabilities | `--xss` |
-| `--auth` | Test authentication mechanisms | `--auth` |
-| `--idor` | Test for IDOR vulnerabilities | `--idor` |
-| `--scan-all` | Run all vulnerability tests | `--scan-all` |
-| `--report` | Generate report (html/pdf) | `--report html` |
-| `--depth` | Crawling depth (default: 2) | `--depth 3` |
+Command line arguments:
+- `--url` : Target URL to scan (required)
+- `--crawl` : Enable web crawling
+- `--sqli` : Test for SQL Injection
+- `--xss` : Test for XSS vulnerabilities
+- `--auth` : Test authentication mechanisms
+- `--idor` : Test for IDOR / access control issues
+- `--scan-all` : Run all vulnerability tests
+- `--report` : Generate report; options: `html`, `pdf`, `json`
+- `--depth` : Crawling depth (default: 2)
+- `--verbose` : Enable verbose output
 
 ---
 
-## 🧪 Testing Environment
+## Modules & Documentation (Summary)
 
-### Recommended Test Targets
+- modules/crawler.py
+  - Discovers internal links and forms
+  - Extracts form metadata (method, action, inputs)
+  - Produces structured JSON output for scanners
 
-**DVWA (Damn Vulnerable Web Application)**
-- URL: http://localhost/dvwa
-- Setup: https://github.com/digininja/DVWA
+- modules/sql_inj.py
+  - Error-based, boolean-based, and time-based SQLi detection
+  - Tests GET/POST parameters and form inputs
 
-**OWASP Juice Shop**
-- URL: http://localhost:3000
-- Setup: https://github.com/juice-shop/juice-shop
+- modules/xss_scanner.py
+  - Reflected XSS detection with context-aware payloads
+  - Tests GET/POST parameters and form inputs; decodes entities for comparison
 
-⚠️ **IMPORTANT**: Only test against applications you own or have explicit permission to test. Unauthorized security testing is illegal.
+- modules/auth_test.py
+  - Default credentials testing, session management checks, brute-force protections
+  - Cookie flags (HttpOnly, Secure), password reset/user enumeration checks
 
----
+- modules/access_ctrl.py
+  - IDOR detection: horizontal escalation, path traversal payloads, forced browsing
 
-## 📅 Development Timeline
-
-| Week | Module | Status |
-|------|--------|--------|
-| Week 1 | Project Setup & Planning | ✅ Complete |
-| Week 2 | Web Crawler Implementation | ✅ Complete |
-| Week 3 | SQL Injection Scanner | 🚧 In Progress |
-| Week 4 | XSS Vulnerability Scanner | ⏳ Pending |
-| Week 5 | Authentication Testing | ⏳ Pending |
-| Week 6 | IDOR Testing | ⏳ Pending |
-| Week 7 | Report Generation | ⏳ Pending |
-| Week 8 | Testing & Documentation | ⏳ Pending |
+- modules/report_generator.py
+  - HTML, PDF, and JSON output with severity ratings and statistics
 
 ---
 
-## 🔧 Module Documentation
+## Reports
 
-### Crawler Module (`crawler.py`)
-
-The crawler module discovers all accessible pages and forms on a target website.
-
-**Features:**
-- Discovers internal links within the same domain
-- Identifies HTML forms and input fields
-- Extracts form metadata (method, action, input names/types)
-- Outputs structured JSON data for vulnerability scanners
-
-**Usage Example:**
-```python
-from modules.crawler import WebCrawler
-
-crawler = WebCrawler("https://target.com")
-results = crawler.crawl(max_depth=2)
-print(results)
-```
-
-### SQL Injection Module (`sql_inj.py`)
-*Documentation to be added*
-
-### XSS Scanner Module (`xss_scanner.py`)
-*Documentation to be added*
-
-### Authentication Testing Module (`auth_test.py`)
-*Documentation to be added*
-
-### Access Control Module (`access_ctrl.py`)
-*Documentation to be added*
-
----
-
-## 📊 Reports
-
-Security scan reports are automatically generated in the `reports/` directory. Reports include:
-- Summary of vulnerabilities found
+Reports are written to the `reports/` directory and include:
+- Summary and detailed vulnerability listings
 - Severity ratings (Critical, High, Medium, Low)
-- Proof-of-concept payloads
+- Proof-of-concept payloads and reproduction steps
 - Remediation recommendations
+- HTML (styled dashboard), PDF (ReportLab), and machine-readable JSON formats
 
 ---
 
-## 🤝 Contributing
+## Recommended Testing Targets
 
-This is an internship project, but suggestions and improvements are welcome!
+Use only on systems you own or have explicit permission to test.
 
+- DVWA: http://localhost/dvwa — https://github.com/digininja/DVWA
+- OWASP Juice Shop: http://localhost:3000 — https://github.com/juice-shop/juice-shop
+
+IMPORTANT: Unauthorized security testing is illegal. Obtain explicit permission before scanning third-party systems.
+
+---
+
+## Development Timeline & Current Status
+
+This project was developed iteratively across multiple weeks. All core modules (crawler, SQLi, XSS, auth testing, IDOR, report generation) are implemented and integrated. See module docstrings and the `modules/` folder for per-file usage examples.
+
+---
+
+## Contributing
+
+Contributions and suggestions are welcome. Suggested workflow:
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+2. Create a feature branch: `git checkout -b feature/YourFeature`
+3. Commit changes: `git commit -m "Add feature"`
+4. Push and open a pull request
+
+Please follow secure coding best practices and avoid adding payloads or features that enable unauthorized exploitation.
 
 ---
 
-## ⚖️ Legal Disclaimer
+## Legal Disclaimer
 
-This tool is designed for **educational purposes** and **authorized security testing only**. 
-
-- Only use this tool on applications you own or have written permission to test
-- Unauthorized access to computer systems is illegal
-- The developers assume no liability for misuse of this software
-
----
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+WebScanPro is provided for educational purposes and authorized security testing only. By using this tool you agree to:
+- Only scan systems you own or have written permission to test
+- Accept legal responsibility for your actions
+- The authors and maintainers are not liable for misuse
 
 ---
 
-## 👨‍💻 Author
+## License
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+This project is provided under the MIT License. See the LICENSE file for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Author & Contact
 
-- OWASP Top 10 Project
-- DVWA Development Team
-- OWASP Juice Shop Project
-- Python Security Community
-
----
-
-## 📚 Resources
-
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [Web Security Academy](https://portswigger.net/web-security)
-- [Python Requests Documentation](https://requests.readthedocs.io/)
-- [BeautifulSoup Documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
+- Author: jangavenu09 (replace with your full name if desired)
+- GitHub: https://github.com/jangavenu09
+- Email:  jangavenu09@gmail.com 
 
 ---
 
-**⚠️ Remember: With great power comes great responsibility. Use this tool ethically!**
+## Acknowledgments & Resources
+
+- OWASP Top 10 — https://owasp.org/www-project-top-ten/
+- Web Security Academy — https://portswigger.net/web-security
+- DVWA — https://github.com/digininja/DVWA
+- OWASP Juice Shop — https://github.com/juice-shop/juice-shop
+- Requests — https://requests.readthedocs.io/
+- BeautifulSoup — https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+
+---
