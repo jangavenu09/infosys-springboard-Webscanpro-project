@@ -5,8 +5,7 @@
 1. **Activate your virtual environment:**
    ```powershell
    cd "E:\Git hub\web-testing-\WebScanPro"
-   venv\Scripts\activate
-   ```
+   cd "c:\git hub\infosys-springboard-Webscanpro-project\web-testing--main\WebScanPro"   ```
 
 2. **Install/Update dependencies:**
    ```powershell
