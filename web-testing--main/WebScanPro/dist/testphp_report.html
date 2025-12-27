@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Scan Report - Security Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../static/css/report.css">
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page print-cover">
+        <div class="cover-content">
+            <h1 class="cover-title">Security Scan Report</h1>
+            <div class="cover-divider"></div>
+            <p class="cover-meta"><strong>Generated:</strong> 2025-12-27T16:45:39.323070</p>
+            <p class="cover-meta"><strong>Scanner:</strong> Unknown Scanner</p>
+            <p class="cover-meta"><strong>Target:</strong> Unknown Host/</p>
+            <div class="cover-stats">
+                <div class="stat-box">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-box high">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">High</div>
+                </div>
+                <div class="stat-box medium">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-box low">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Low</div>
+                </div>
+                <div class="stat-box info">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Info</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Header with Controls -->
+        <div class="report-header sticky-top">
+            <div class="header-content">
+                <h2>Security Scan Report</h2>
+                <div class="header-controls">
+                    <button class="btn btn-sm btn-outline-primary" onclick="window.print()">
+                        <i class="icon">🖨️</i> Print / Export PDF
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="downloadJSON()">
+                        <i class="icon">⬇️</i> Download JSON
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" id="scrollToTop" onclick="scrollToTop()">
+                        <i class="icon">⬆️</i> Top
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Sidebar: Summary & TOC -->
+            <div class="col-lg-3">
+                <!-- Summary Panel -->
+                <div class="summary-panel sticky-top">
+                    <h5>Executive Summary</h5>
+                    
+                    <!-- Severity Badges -->
+                    <div class="severity-badges">
+                        <div class="badge-group high">
+                            <span class="badge-count">0</span>
+                            <span class="badge-label">High</span>
+                        </div>
+                        <div class="badge-group medium">
+                            <span class="badge-count">0</span>
+                            <span class="badge-label">Medium</span>
+                        </div>
+                        <div class="badge-group low">
+                            <span class="badge-count">0</span>
+                            <span class="badge-label">Low</span>
+                        </div>
+                        <div class="badge-group info">
+                            <span class="badge-count">0</span>
+                            <span class="badge-label">Info</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-container mt-4">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+
+                    <!-- TOC -->
+                    <div class="toc-section">
+                        <h6>Table of Contents</h6>
+                        <nav class="toc-list">
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content: Issues -->
+            <div class="col-lg-9">
+                <!-- Filters & Search (Optional) -->
+                <div class="filters-section">
+                    <input type="text" id="searchBox" class="form-control form-control-sm" placeholder="Search issues..." onkeyup="filterIssues()">
+                </div>
+
+                <!-- Issues List -->
+                <div class="issues-container">
+                </div>
+
+                <!-- Empty State -->
+                <div class="alert alert-info mt-4">
+                    No security issues found. Great job! 🎉
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification">Copied to clipboard!</div>
+
+    <!-- Hidden JSON Data for Download -->
+    <textarea id="jsonData" style="display:none;">{
+  &#34;target&#34;: &#34;http://testphp.vulnweb.com&#34;,
+  &#34;domain&#34;: &#34;testphp.vulnweb.com&#34;,
+  &#34;crawl_depth&#34;: 2,
+  &#34;statistics&#34;: {
+    &#34;pages_crawled&#34;: 19,
+    &#34;links_discovered&#34;: 34,
+    &#34;forms_discovered&#34;: 15
+  },
+  &#34;visited_urls&#34;: [
+    &#34;http://testphp.vulnweb.com&#34;,
+    &#34;http://testphp.vulnweb.com/AJAX/index.php&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/color-printer/3/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/network-attached-storage-dlink/1/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/web-camera-a4tech/2/&#34;,
+    &#34;http://testphp.vulnweb.com/artists.php&#34;,
+    &#34;http://testphp.vulnweb.com/cart.php&#34;,
+    &#34;http://testphp.vulnweb.com/categories.php&#34;,
+    &#34;http://testphp.vulnweb.com/disclaimer.php&#34;,
+    &#34;http://testphp.vulnweb.com/guestbook.php&#34;,
+    &#34;http://testphp.vulnweb.com/hpp/&#34;,
+    &#34;http://testphp.vulnweb.com/hpp/?pp=12&#34;,
+    &#34;http://testphp.vulnweb.com/index.php&#34;,
+    &#34;http://testphp.vulnweb.com/login.php&#34;,
+    &#34;http://testphp.vulnweb.com/privacy.php&#34;,
+    &#34;http://testphp.vulnweb.com/signup.php&#34;,
+    &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+    &#34;mailto:wvs@acunetix.com&#34;
+  ],
+  &#34;discovered_links&#34;: [
+    &#34;http://testphp.vulnweb.com/AJAX/index.php&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/BuyProduct-1/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/BuyProduct-2/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/BuyProduct-3/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/color-printer/3/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/network-attached-storage-dlink/1/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/Details/web-camera-a4tech/2/&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/RateProduct-1.html&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/RateProduct-2.html&#34;,
+    &#34;http://testphp.vulnweb.com/Mod_Rewrite_Shop/RateProduct-3.html&#34;,
+    &#34;http://testphp.vulnweb.com/artists.php&#34;,
+    &#34;http://testphp.vulnweb.com/artists.php?artist=1&#34;,
+    &#34;http://testphp.vulnweb.com/artists.php?artist=2&#34;,
+    &#34;http://testphp.vulnweb.com/artists.php?artist=3&#34;,
+    &#34;http://testphp.vulnweb.com/cart.php&#34;,
+    &#34;http://testphp.vulnweb.com/categories.php&#34;,
+    &#34;http://testphp.vulnweb.com/disclaimer.php&#34;,
+    &#34;http://testphp.vulnweb.com/guestbook.php&#34;,
+    &#34;http://testphp.vulnweb.com/hpp/&#34;,
+    &#34;http://testphp.vulnweb.com/hpp/?pp=12&#34;,
+    &#34;http://testphp.vulnweb.com/hpp/params.php?p=valid&amp;pp=12&#34;,
+    &#34;http://testphp.vulnweb.com/index.php&#34;,
+    &#34;http://testphp.vulnweb.com/listproducts.php?cat=1&#34;,
+    &#34;http://testphp.vulnweb.com/listproducts.php?cat=2&#34;,
+    &#34;http://testphp.vulnweb.com/listproducts.php?cat=3&#34;,
+    &#34;http://testphp.vulnweb.com/listproducts.php?cat=4&#34;,
+    &#34;http://testphp.vulnweb.com/login.php&#34;,
+    &#34;http://testphp.vulnweb.com/privacy.php&#34;,
+    &#34;http://testphp.vulnweb.com/signup.php&#34;,
+    &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+    &#34;javascript:loadSomething(&#39;artists.php&#39;);&#34;,
+    &#34;javascript:loadSomething(&#39;categories.php&#39;);&#34;,
+    &#34;mailto:wvs@acunetix.com&#34;
+  ],
+  &#34;discovered_forms&#34;: [
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;uname&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;pass&#34;,
+          &#34;type&#34;: &#34;password&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+      &#34;form_index&#34;: 1,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/signup.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/secured/newuser.php&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;uuname&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;upass&#34;,
+          &#34;type&#34;: &#34;password&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;upass2&#34;,
+          &#34;type&#34;: &#34;password&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;urname&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;ucc&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;uemail&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;uphone&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;uaddress&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;textarea&#34;
+        },
+        {
+          &#34;name&#34;: &#34;signup&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;signup&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/signup.php&#34;,
+      &#34;form_index&#34;: 1,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/disclaimer.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/cart.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/guestbook.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/guestbook.php&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;name&#34;,
+          &#34;type&#34;: &#34;hidden&#34;,
+          &#34;value&#34;: &#34;anonymous user&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;text&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;textarea&#34;
+        },
+        {
+          &#34;name&#34;: &#34;submit&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;add message&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/guestbook.php&#34;,
+      &#34;form_index&#34;: 1,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/login.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/userinfo.php&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;uname&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;pass&#34;,
+          &#34;type&#34;: &#34;password&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/login.php&#34;,
+      &#34;form_index&#34;: 1,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/index.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/artists.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/categories.php&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;post&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/search.php?test=query&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;searchFor&#34;,
+          &#34;type&#34;: &#34;text&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        },
+        {
+          &#34;name&#34;: &#34;goButton&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;go&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    },
+    {
+      &#34;url&#34;: &#34;http://testphp.vulnweb.com/hpp/?pp=12&#34;,
+      &#34;form_index&#34;: 0,
+      &#34;method&#34;: &#34;get&#34;,
+      &#34;action&#34;: &#34;http://testphp.vulnweb.com/hpp/params.php?p=valid&amp;pp=12&#34;,
+      &#34;inputs&#34;: [
+        {
+          &#34;name&#34;: &#34;aaaa/&#34;,
+          &#34;type&#34;: &#34;submit&#34;,
+          &#34;value&#34;: &#34;&#34;,
+          &#34;tag&#34;: &#34;input&#34;
+        }
+      ]
+    }
+  ],
+  &#34;title&#34;: &#34;Security Scan Report&#34;,
+  &#34;generated_at&#34;: &#34;2025-12-27T16:45:39.323070&#34;,
+  &#34;scanner_version&#34;: &#34;Unknown Scanner&#34;,
+  &#34;host&#34;: &#34;Unknown Host&#34;,
+  &#34;path&#34;: &#34;/&#34;,
+  &#34;totals&#34;: {
+    &#34;total&#34;: 0,
+    &#34;high&#34;: 0,
+    &#34;medium&#34;: 0,
+    &#34;low&#34;: 0,
+    &#34;info&#34;: 0
+  },
+  &#34;issues&#34;: []
+}</textarea>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Highlight.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Report JS -->
+    <script src="../static/js/report.js"></script>
+
+    <script>
+        // Data for Chart
+        const chartData = {
+            labels: ['High', 'Medium', 'Low', 'Info'],
+            data: [0, 0, 0, 0]
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart(chartData);
+            highlightCode();
+        });
+    </script>
+</body>
+</html>

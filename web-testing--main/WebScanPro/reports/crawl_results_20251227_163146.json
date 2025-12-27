@@ -1,0 +1,78 @@
+{
+    "target": "https://www.gprec.ac.in/applicationlogin.aspx",
+    "domain": "www.gprec.ac.in",
+    "crawl_depth": 2,
+    "statistics": {
+        "pages_crawled": 1,
+        "links_discovered": 0,
+        "forms_discovered": 1
+    },
+    "visited_urls": [
+        "https://www.gprec.ac.in/applicationlogin.aspx"
+    ],
+    "discovered_links": [],
+    "discovered_forms": [
+        {
+            "url": "https://www.gprec.ac.in/applicationlogin.aspx",
+            "form_index": 0,
+            "method": "post",
+            "action": "https://www.gprec.ac.in/applicationlogin.aspx",
+            "inputs": [
+                {
+                    "name": "__VIEWSTATE",
+                    "type": "hidden",
+                    "value": "/wEPDwUJNzE3Nzg0NzE3ZGRvEDs9w7sREU1Z7MaDzWgTcDK9xZBPbKdGA1DiYjUpVw==",
+                    "tag": "input"
+                },
+                {
+                    "name": "__VIEWSTATEGENERATOR",
+                    "type": "hidden",
+                    "value": "1E73617A",
+                    "tag": "input"
+                },
+                {
+                    "name": "__EVENTVALIDATION",
+                    "type": "hidden",
+                    "value": "/wEdAAeSSFiTcbMZ/ZvaPCkW+7ar2exI5uKjTWag+ryAqXbjC/2zP7sqz11Apgqdb+VdiKfXAFKOWgbXXhRmwmbM2piUhPqAtSdNtPOQ8MjJ8WGQa5/cFw+7s5k8It5qkXLPY9zLvYeZ7tZvhl6ZrY3hkr6tIUOpLnj+oLu0ESpntUpXU5GuKejgzJ68/QTAHp/NEDU=",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$dfRollNo",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$dfStudPhoneNo",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$dfEmailID",
+                    "type": "text",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$dfDOB",
+                    "type": "password",
+                    "value": "",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$pbSubmit",
+                    "type": "submit",
+                    "value": "Login",
+                    "tag": "input"
+                },
+                {
+                    "name": "ctl00$ContentPlaceHolder1$pbClear",
+                    "type": "submit",
+                    "value": "Clear",
+                    "tag": "input"
+                }
+            ]
+        }
+    ]
+}
