@@ -173,6 +173,204 @@ Reports are written to the `reports/` directory and include:
 - Remediation recommendations
 - HTML (styled dashboard), PDF (ReportLab), and machine-readable JSON formats
 
+### Modern HTML Report Generation
+
+WebScanPro includes a professional HTML report generator with an interactive UI, powered by Jinja2 templates.
+
+#### Features
+
+- **Cover Page**: Report title, generation timestamp, scanner version, target host, and issue statistics
+- **Executive Summary**: Badge counts by severity (High/Medium/Low/Info), interactive bar chart
+- **Table of Contents**: Quick navigation with links to each issue
+- **Issue Details** (collapsible by default):
+  - Title, severity badge, confidence level
+  - Description and remediation steps
+  - References with external links
+  - Request/Response syntax highlighting with copy-to-clipboard buttons
+  - Vulnerability classifications (CWE, CAPEC)
+- **Interactive Features**:
+  - Search/filter issues
+  - Expand/collapse individual issues
+  - Copy request/response data to clipboard
+  - Print/Export to PDF button
+  - Smooth scrolling navigation
+- **Print & PDF Friendly**: Professional styling optimized for printing and PDF export
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Accessibility**: Semantic HTML with proper ARIA labels
+
+#### Generating Reports from JSON
+
+##### Basic Usage
+
+Generate an HTML report from a JSON scanner export:
+
+```bash
+# Generate HTML report
+python scripts/generate_report.py sample/sample_scan.json
+
+# Output: dist/report.html
+```
+
+##### Advanced Options
+
+```bash
+# Specify output filename
+python scripts/generate_report.py sample/sample_scan.json --output my_report.html
+
+# Generate PDF (requires WeasyPrint or wkhtmltopdf)
+python scripts/generate_report.py sample/sample_scan.json --pdf
+
+# Specify output directory
+python scripts/generate_report.py sample/sample_scan.json -d reports/ --pdf
+
+# Verbose logging
+python scripts/generate_report.py sample/sample_scan.json --verbose
+```
+
+#### Expected JSON Schema
+
+WebScanPro report generator expects JSON in this format:
+
+```json
+{
+  "title": "Security Scan Report",
+  "generated_at": "2025-12-27T15:30:45+05:30",
+  "scanner_version": "WebScanPro v1.0.0",
+  "host": "https://target.com",
+  "path": "/",
+  "totals": {
+    "total": 5,
+    "high": 1,
+    "medium": 2,
+    "low": 1,
+    "info": 1
+  },
+  "issues": [
+    {
+      "title": "Issue Title",
+      "severity": "High",
+      "confidence": "Firm",
+      "host": "https://target.com",
+      "path": "/endpoint",
+      "parameter": "param_name",
+      "description": "Detailed description of the issue...",
+      "remediation": "How to fix this issue...",
+      "references": [
+        {
+          "title": "Reference Title",
+          "url": "https://example.com"
+        }
+      ],
+      "request": "GET /endpoint HTTP/1.1\nHost: target.com\n...",
+      "response": "HTTP/1.1 200 OK\n...",
+      "classifications": ["CWE-693", "CAPEC-103"]
+    }
+  ]
+}
+```
+
+#### Viewing the Report
+
+1. After generating, open the HTML file in your browser:
+   ```bash
+   # Windows
+   start dist/report.html
+   
+   # macOS
+   open dist/report.html
+   
+   # Linux
+   xdg-open dist/report.html
+   ```
+
+2. **Export to PDF**: Click the "Print / Export PDF" button in the report header, then:
+   - Print dialog opens
+   - Select "Save as PDF" in the printer dropdown
+   - Click "Save"
+
+3. **Download JSON**: Click "Download JSON" to get the raw data
+
+#### Installing PDF Dependencies
+
+For server-side PDF generation using the `--pdf` flag:
+
+##### Option 1: WeasyPrint (Recommended)
+
+```bash
+pip install weasyprint
+```
+
+On Windows, WeasyPrint requires additional libraries. Follow the [WeasyPrint installation guide](https://doc.courtbouillon.org/weasyprint/stable/first_steps/install.html).
+
+##### Option 2: wkhtmltopdf
+
+Download and install from: https://wkhtmltopdf.org/
+
+```bash
+# Verify installation
+wkhtmltopdf --version
+```
+
+#### Example Workflow
+
+1. **Run security scan:**
+   ```bash
+   python main.py --url http://localhost/dvwa --scan-all
+   ```
+
+2. **Convert scanner output to HTML report:**
+   ```bash
+   python scripts/generate_report.py reports/scan_output.json --output security_report.html
+   ```
+
+3. **View report:**
+   ```bash
+   # Open in browser
+   start dist/security_report.html
+   ```
+
+4. **Export to PDF:**
+   - Use the "Print / Export PDF" button in the report, OR
+   - Run with `--pdf` flag for server-side generation:
+   ```bash
+   python scripts/generate_report.py reports/scan_output.json --pdf
+   ```
+
+#### Sample Report
+
+See [sample/sample_scan.json](sample/sample_scan.json) for a complete example. Generate it:
+
+```bash
+python scripts/generate_report.py sample/sample_scan.json
+# Output: dist/report.html
+```
+
+#### QA/Testing Checklist
+
+Verify your generated reports with these steps:
+
+- [ ] Cover page displays correctly (title, date, host, totals)
+- [ ] Chart.js bar chart renders with correct counts by severity
+- [ ] TOC links navigate to issues smoothly
+- [ ] Each issue is collapsed by default
+- [ ] Clicking issue header expands details
+- [ ] Request/Response blocks are syntax-highlighted
+- [ ] Copy buttons work and show confirmation toast
+- [ ] Print preview shows professional layout with cover page first
+- [ ] Printed PDF includes all issues with proper page breaks
+- [ ] Search box filters issues by title/description
+- [ ] Download JSON button works
+
+#### Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| `Template not found` | Ensure `templates/report.html` exists and script is run from project root |
+| `Module jinja2 not found` | Run `pip install jinja2` |
+| `PDF generation fails` | Install WeasyPrint: `pip install weasyprint` or wkhtmltopdf |
+| Chart.js not loading | Check internet connection; CDN links are used in template |
+| Syntax highlighting missing | highlight.js is loaded via CDN in the template |
+
 ---
 
 ## Recommended Testing Targets

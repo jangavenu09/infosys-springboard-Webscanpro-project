@@ -12,8 +12,17 @@ urllib3==2.2.0
 # Report Generation
 reportlab==4.0.7
 
-# Future Dependencies (uncomment as needed)
+# HTML Report Template Engine (Required)
+jinja2==3.1.3
+markupsafe==2.1.3
+
+# Optional Dependencies (uncomment as needed)
+# PDF Generation (choose one):
+# weasyprint==62.0          # Modern PDF generation from HTML (recommended)
+# wkhtmltopdf binary        # Alternative: https://wkhtmltopdf.org/
+
+# Other optional packages:
 # selenium==4.16.0          # For JavaScript-heavy sites
-# jinja2==3.1.3             # For HTML report templates
 # colorama==0.4.6           # For colored terminal output
 # python-dotenv==1.0.0      # For environment variable management
+# pygments==2.17.0          # For code syntax highlighting

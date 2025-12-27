@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Security Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../static/css/report.css">
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page print-cover">
+        <div class="cover-content">
+            <h1 class="cover-title">{{ title }}</h1>
+            <div class="cover-divider"></div>
+            <p class="cover-meta"><strong>Generated:</strong> {{ generated_at }}</p>
+            <p class="cover-meta"><strong>Scanner:</strong> {{ scanner_version }}</p>
+            <p class="cover-meta"><strong>Target:</strong> {{ host }}{{ path }}</p>
+            <div class="cover-stats">
+                <div class="stat-box">
+                    <div class="stat-number">{{ totals.total }}</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-box high">
+                    <div class="stat-number">{{ totals.high }}</div>
+                    <div class="stat-label">High</div>
+                </div>
+                <div class="stat-box medium">
+                    <div class="stat-number">{{ totals.medium }}</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-box low">
+                    <div class="stat-number">{{ totals.low }}</div>
+                    <div class="stat-label">Low</div>
+                </div>
+                <div class="stat-box info">
+                    <div class="stat-number">{{ totals.info }}</div>
+                    <div class="stat-label">Info</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Header with Controls -->
+        <div class="report-header sticky-top">
+            <div class="header-content">
+                <h2>{{ title }}</h2>
+                <div class="header-controls">
+                    <button class="btn btn-sm btn-outline-primary" onclick="window.print()">
+                        <i class="icon">🖨️</i> Print / Export PDF
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="downloadJSON()">
+                        <i class="icon">⬇️</i> Download JSON
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" id="scrollToTop" onclick="scrollToTop()">
+                        <i class="icon">⬆️</i> Top
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Sidebar: Summary & TOC -->
+            <div class="col-lg-3">
+                <!-- Summary Panel -->
+                <div class="summary-panel sticky-top">
+                    <h5>Executive Summary</h5>
+                    
+                    <!-- Severity Badges -->
+                    <div class="severity-badges">
+                        <div class="badge-group high">
+                            <span class="badge-count">{{ totals.high }}</span>
+                            <span class="badge-label">High</span>
+                        </div>
+                        <div class="badge-group medium">
+                            <span class="badge-count">{{ totals.medium }}</span>
+                            <span class="badge-label">Medium</span>
+                        </div>
+                        <div class="badge-group low">
+                            <span class="badge-count">{{ totals.low }}</span>
+                            <span class="badge-label">Low</span>
+                        </div>
+                        <div class="badge-group info">
+                            <span class="badge-count">{{ totals.info }}</span>
+                            <span class="badge-label">Info</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-container mt-4">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+
+                    <!-- TOC -->
+                    <div class="toc-section">
+                        <h6>Table of Contents</h6>
+                        <nav class="toc-list">
+                            {% for issue in issues %}
+                            <a href="#issue-{{ loop.index }}" class="toc-link {{ issue.severity.lower() }}">
+                                <span class="toc-number">{{ loop.index }}</span>
+                                <span class="toc-title">{{ issue.title[:40] }}{% if issue.title|length > 40 %}...{% endif %}</span>
+                            </a>
+                            {% endfor %}
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content: Issues -->
+            <div class="col-lg-9">
+                <!-- Filters & Search (Optional) -->
+                <div class="filters-section">
+                    <input type="text" id="searchBox" class="form-control form-control-sm" placeholder="Search issues..." onkeyup="filterIssues()">
+                </div>
+
+                <!-- Issues List -->
+                <div class="issues-container">
+                    {% for issue in issues %}
+                    <div class="issue-card" id="issue-{{ loop.index }}" data-severity="{{ issue.severity.lower() }}" data-confidence="{{ issue.confidence.lower() }}">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">{{ loop.index }}</div>
+                                <div class="issue-title">{{ issue.title }}</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-{{ issue.severity.lower() }}">{{ issue.severity }}</span>
+                                <span class="badge confidence-{{ issue.confidence.lower() }}">{{ issue.confidence }}</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>{{ issue.host }}</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>{{ issue.path }}</code>
+                                </div>
+                                {% if issue.parameter %}
+                                <div class="info-item">
+                                    <strong>Parameter:</strong> <code>{{ issue.parameter }}</code>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>{{ issue.description }}</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>{{ issue.remediation }}</p>
+                            </div>
+
+                            <!-- References -->
+                            {% if issue.references and issue.references|length > 0 %}
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    {% for ref in issue.references %}
+                                    <li><a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-{{ loop.index }}')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-{{ loop.index }}">{{ issue.request }}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-{{ loop.index }}')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-{{ loop.index }}">{{ issue.response[:1500] }}{% if issue.response|length > 1500 %}\n... [truncated] ...\n{% endif %}</code></pre>
+                                </div>
+                                {% if issue.response|length > 1500 %}
+                                <button class="btn btn-sm btn-outline-secondary mt-2" onclick="toggleFullResponse(this)">View Full Response</button>
+                                <pre class="full-response" style="display:none;"><code class="language-http">{{ issue.response }}</code></pre>
+                                {% endif %}
+                            </div>
+
+                            <!-- Classifications -->
+                            {% if issue.classifications and issue.classifications|length > 0 %}
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    {% for cls in issue.classifications %}
+                                    <span class="badge bg-secondary">{{ cls }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Empty State -->
+                {% if issues|length == 0 %}
+                <div class="alert alert-info mt-4">
+                    No security issues found. Great job! 🎉
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification">Copied to clipboard!</div>
+
+    <!-- Hidden JSON Data for Download -->
+    <textarea id="jsonData" style="display:none;">{{ json_data }}</textarea>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Highlight.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Report JS -->
+    <script src="../static/js/report.js"></script>
+
+    <script>
+        // Data for Chart
+        const chartData = {
+            labels: ['High', 'Medium', 'Low', 'Info'],
+            data: [{{ totals.high }}, {{ totals.medium }}, {{ totals.low }}, {{ totals.info }}]
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart(chartData);
+            highlightCode();
+        });
+    </script>
+</body>
+</html>

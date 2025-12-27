@@ -1,0 +1,137 @@
+{
+  "title": "WebScanPro Security Scan Report",
+  "generated_at": "2025-12-27T15:30:45+05:30",
+  "scanner_version": "WebScanPro v1.0.0",
+  "host": "https://www.fluxella.in",
+  "path": "/",
+  "totals": {
+    "total": 5,
+    "high": 1,
+    "medium": 2,
+    "low": 1,
+    "info": 1
+  },
+  "issues": [
+    {
+      "title": "Frameable response (potential Clickjacking)",
+      "severity": "High",
+      "confidence": "Firm",
+      "host": "https://www.fluxella.in",
+      "path": "/",
+      "parameter": null,
+      "description": "If a page fails to set X-Frame-Options or CSP frame-ancestors, it may be frameable via an attacker's page, allowing users to interact with it in unexpected ways. This is known as Clickjacking or UI Redressing.",
+      "remediation": "Return X-Frame-Options: DENY or SAMEORIGIN, or set CSP 'frame-ancestors' appropriately. You can also configure the response header Content-Security-Policy with a value containing 'frame-ancestors' directive set to 'none'.",
+      "references": [
+        {
+          "title": "Web Security Academy: Clickjacking",
+          "url": "https://portswigger.net/web-security/clickjacking"
+        },
+        {
+          "title": "MDN: X-Frame-Options",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options"
+        },
+        {
+          "title": "OWASP: Clickjacking Defense Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html"
+        }
+      ],
+      "request": "GET / HTTP/1.1\nHost: www.fluxella.in\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\nAccept-Language: en-US,en;q=0.5\nConnection: close",
+      "response": "HTTP/2 200 OK\nServer: Vercel\nContent-Type: text/html; charset=UTF-8\nContent-Length: 5234\nCache-Control: public, max-age=3600\nETag: \"abc123def456\"\nX-Powered-By: Next.js\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>Fluxella - Smart Logistics</title>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n</head>\n<body>\n  <h1>Welcome to Fluxella</h1>\n  <p>Smart logistics solutions...</p>\n</body>\n</html>",
+      "classifications": [
+        "CWE-693",
+        "CWE-1021",
+        "CAPEC-103"
+      ]
+    },
+    {
+      "title": "Missing Security Headers",
+      "severity": "Medium",
+      "confidence": "Firm",
+      "host": "https://www.fluxella.in",
+      "path": "/",
+      "parameter": null,
+      "description": "The application does not set important security headers like Strict-Transport-Security, X-Content-Type-Options, and X-XSS-Protection. These headers help protect users from common web vulnerabilities.",
+      "remediation": "Add the following security headers to all responses:\n- Strict-Transport-Security: max-age=31536000; includeSubDomains\n- X-Content-Type-Options: nosniff\n- X-XSS-Protection: 1; mode=block\n- Content-Security-Policy: default-src 'self'",
+      "references": [
+        {
+          "title": "OWASP: Secure Headers Project",
+          "url": "https://owasp.org/www-project-secure-headers/"
+        },
+        {
+          "title": "MDN: Security Headers",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Response_header"
+        }
+      ],
+      "request": "GET / HTTP/1.1\nHost: www.fluxella.in\nConnection: close",
+      "response": "HTTP/2 200 OK\nServer: Vercel\nContent-Type: text/html\n(Missing security headers)",
+      "classifications": [
+        "CWE-693",
+        "CWE-384"
+      ]
+    },
+    {
+      "title": "Unvalidated Redirects and Forwards",
+      "severity": "Medium",
+      "confidence": "Tentative",
+      "host": "https://www.fluxella.in",
+      "path": "/redirect",
+      "parameter": "url",
+      "description": "The application accepts a 'url' parameter and redirects users to that URL without validating that it is a legitimate destination. An attacker can craft a redirect to a malicious site.",
+      "remediation": "Implement a whitelist of allowed redirect destinations. Validate that the 'url' parameter matches one of the allowed destinations before redirecting.",
+      "references": [
+        {
+          "title": "OWASP: Unvalidated Redirects and Forwards",
+          "url": "https://owasp.org/www-community/attacks/Open_Redirect"
+        }
+      ],
+      "request": "GET /redirect?url=https://evil.com HTTP/1.1\nHost: www.fluxella.in",
+      "response": "HTTP/2 302 Found\nLocation: https://evil.com\nContent-Length: 0",
+      "classifications": [
+        "CWE-601"
+      ]
+    },
+    {
+      "title": "Weak Cryptographic Algorithm",
+      "severity": "Low",
+      "confidence": "Tentative",
+      "host": "https://www.fluxella.in",
+      "path": "/api/login",
+      "parameter": null,
+      "description": "The application uses MD5 for password hashing, which is cryptographically weak. MD5 is vulnerable to collision attacks and can be quickly cracked using rainbow tables.",
+      "remediation": "Use a modern password hashing algorithm like bcrypt, scrypt, or Argon2. Never use MD5, SHA1, or unsalted hashes for storing passwords.",
+      "references": [
+        {
+          "title": "OWASP: Password Storage Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      ],
+      "request": "POST /api/login HTTP/1.1\nHost: www.fluxella.in\nContent-Type: application/json\n\n{\"username\":\"admin\",\"password\":\"password123\"}",
+      "response": "HTTP/2 200 OK\nContent-Type: application/json\n\n{\"token\":\"5f4dcc3b5aa765d61d8327deb882cf99\"}",
+      "classifications": [
+        "CWE-327",
+        "CWE-916"
+      ]
+    },
+    {
+      "title": "Verbose Server Headers",
+      "severity": "Info",
+      "confidence": "Firm",
+      "host": "https://www.fluxella.in",
+      "path": "/",
+      "parameter": null,
+      "description": "The server reveals its version information in HTTP headers, which can aid attackers in identifying known vulnerabilities specific to that version.",
+      "remediation": "Configure the server to hide or minimize version information in headers. Set the 'Server' header to a generic value like 'Server: WebServer'.",
+      "references": [
+        {
+          "title": "OWASP: Information Disclosure",
+          "url": "https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Server"
+        }
+      ],
+      "request": "HEAD / HTTP/1.1\nHost: www.fluxella.in",
+      "response": "HTTP/2 200 OK\nServer: Vercel\nX-Powered-By: Next.js\nContent-Type: text/html",
+      "classifications": [
+        "CWE-200"
+      ]
+    }
+  ]
+}

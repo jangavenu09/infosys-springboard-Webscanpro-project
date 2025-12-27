@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebScanPro Security Scan Report - Security Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="../static/css/report.css">
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page print-cover">
+        <div class="cover-content">
+            <h1 class="cover-title">WebScanPro Security Scan Report</h1>
+            <div class="cover-divider"></div>
+            <p class="cover-meta"><strong>Generated:</strong> 2025-12-27T15:30:45+05:30</p>
+            <p class="cover-meta"><strong>Scanner:</strong> WebScanPro v1.0.0</p>
+            <p class="cover-meta"><strong>Target:</strong> https://www.fluxella.in/</p>
+            <div class="cover-stats">
+                <div class="stat-box">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Total Issues</div>
+                </div>
+                <div class="stat-box high">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">High</div>
+                </div>
+                <div class="stat-box medium">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-box low">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Low</div>
+                </div>
+                <div class="stat-box info">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Info</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid main-content">
+        <!-- Header with Controls -->
+        <div class="report-header sticky-top">
+            <div class="header-content">
+                <h2>WebScanPro Security Scan Report</h2>
+                <div class="header-controls">
+                    <button class="btn btn-sm btn-outline-primary" onclick="window.print()">
+                        <i class="icon">🖨️</i> Print / Export PDF
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="downloadJSON()">
+                        <i class="icon">⬇️</i> Download JSON
+                    </button>
+                    <button class="btn btn-sm btn-outline-info" id="scrollToTop" onclick="scrollToTop()">
+                        <i class="icon">⬆️</i> Top
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Sidebar: Summary & TOC -->
+            <div class="col-lg-3">
+                <!-- Summary Panel -->
+                <div class="summary-panel sticky-top">
+                    <h5>Executive Summary</h5>
+                    
+                    <!-- Severity Badges -->
+                    <div class="severity-badges">
+                        <div class="badge-group high">
+                            <span class="badge-count">1</span>
+                            <span class="badge-label">High</span>
+                        </div>
+                        <div class="badge-group medium">
+                            <span class="badge-count">2</span>
+                            <span class="badge-label">Medium</span>
+                        </div>
+                        <div class="badge-group low">
+                            <span class="badge-count">1</span>
+                            <span class="badge-label">Low</span>
+                        </div>
+                        <div class="badge-group info">
+                            <span class="badge-count">1</span>
+                            <span class="badge-label">Info</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="chart-container mt-4">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+
+                    <!-- TOC -->
+                    <div class="toc-section">
+                        <h6>Table of Contents</h6>
+                        <nav class="toc-list">
+                            <a href="#issue-1" class="toc-link high">
+                                <span class="toc-number">1</span>
+                                <span class="toc-title">Frameable response (potential Clickjacki...</span>
+                            </a>
+                            <a href="#issue-2" class="toc-link medium">
+                                <span class="toc-number">2</span>
+                                <span class="toc-title">Missing Security Headers</span>
+                            </a>
+                            <a href="#issue-3" class="toc-link medium">
+                                <span class="toc-number">3</span>
+                                <span class="toc-title">Unvalidated Redirects and Forwards</span>
+                            </a>
+                            <a href="#issue-4" class="toc-link low">
+                                <span class="toc-number">4</span>
+                                <span class="toc-title">Weak Cryptographic Algorithm</span>
+                            </a>
+                            <a href="#issue-5" class="toc-link info">
+                                <span class="toc-number">5</span>
+                                <span class="toc-title">Verbose Server Headers</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content: Issues -->
+            <div class="col-lg-9">
+                <!-- Filters & Search (Optional) -->
+                <div class="filters-section">
+                    <input type="text" id="searchBox" class="form-control form-control-sm" placeholder="Search issues..." onkeyup="filterIssues()">
+                </div>
+
+                <!-- Issues List -->
+                <div class="issues-container">
+                    <div class="issue-card" id="issue-1" data-severity="high" data-confidence="firm">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">1</div>
+                                <div class="issue-title">Frameable response (potential Clickjacking)</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-high">High</span>
+                                <span class="badge confidence-firm">Firm</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>https://www.fluxella.in</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>/</code>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>If a page fails to set X-Frame-Options or CSP frame-ancestors, it may be frameable via an attacker&#39;s page, allowing users to interact with it in unexpected ways. This is known as Clickjacking or UI Redressing.</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>Return X-Frame-Options: DENY or SAMEORIGIN, or set CSP &#39;frame-ancestors&#39; appropriately. You can also configure the response header Content-Security-Policy with a value containing &#39;frame-ancestors&#39; directive set to &#39;none&#39;.</p>
+                            </div>
+
+                            <!-- References -->
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    <li><a href="https://portswigger.net/web-security/clickjacking" target="_blank" rel="noopener noreferrer">Web Security Academy: Clickjacking</a></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options" target="_blank" rel="noopener noreferrer">MDN: X-Frame-Options</a></li>
+                                    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: Clickjacking Defense Cheat Sheet</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-1')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-1">GET / HTTP/1.1
+Host: www.fluxella.in
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Connection: close</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-1')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-1">HTTP/2 200 OK
+Server: Vercel
+Content-Type: text/html; charset=UTF-8
+Content-Length: 5234
+Cache-Control: public, max-age=3600
+ETag: &#34;abc123def456&#34;
+X-Powered-By: Next.js
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Fluxella - Smart Logistics&lt;/title&gt;
+  &lt;meta charset=&#34;UTF-8&#34;&gt;
+  &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome to Fluxella&lt;/h1&gt;
+  &lt;p&gt;Smart logistics solutions...&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Classifications -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    <span class="badge bg-secondary">CWE-693</span>
+                                    <span class="badge bg-secondary">CWE-1021</span>
+                                    <span class="badge bg-secondary">CAPEC-103</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="issue-card" id="issue-2" data-severity="medium" data-confidence="firm">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">2</div>
+                                <div class="issue-title">Missing Security Headers</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-medium">Medium</span>
+                                <span class="badge confidence-firm">Firm</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>https://www.fluxella.in</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>/</code>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>The application does not set important security headers like Strict-Transport-Security, X-Content-Type-Options, and X-XSS-Protection. These headers help protect users from common web vulnerabilities.</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>Add the following security headers to all responses:
+- Strict-Transport-Security: max-age=31536000; includeSubDomains
+- X-Content-Type-Options: nosniff
+- X-XSS-Protection: 1; mode=block
+- Content-Security-Policy: default-src &#39;self&#39;</p>
+                            </div>
+
+                            <!-- References -->
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    <li><a href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener noreferrer">OWASP: Secure Headers Project</a></li>
+                                    <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Response_header" target="_blank" rel="noopener noreferrer">MDN: Security Headers</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-2')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-2">GET / HTTP/1.1
+Host: www.fluxella.in
+Connection: close</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-2')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-2">HTTP/2 200 OK
+Server: Vercel
+Content-Type: text/html
+(Missing security headers)</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Classifications -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    <span class="badge bg-secondary">CWE-693</span>
+                                    <span class="badge bg-secondary">CWE-384</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="issue-card" id="issue-3" data-severity="medium" data-confidence="tentative">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">3</div>
+                                <div class="issue-title">Unvalidated Redirects and Forwards</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-medium">Medium</span>
+                                <span class="badge confidence-tentative">Tentative</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>https://www.fluxella.in</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>/redirect</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Parameter:</strong> <code>url</code>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>The application accepts a &#39;url&#39; parameter and redirects users to that URL without validating that it is a legitimate destination. An attacker can craft a redirect to a malicious site.</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>Implement a whitelist of allowed redirect destinations. Validate that the &#39;url&#39; parameter matches one of the allowed destinations before redirecting.</p>
+                            </div>
+
+                            <!-- References -->
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    <li><a href="https://owasp.org/www-community/attacks/Open_Redirect" target="_blank" rel="noopener noreferrer">OWASP: Unvalidated Redirects and Forwards</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-3')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-3">GET /redirect?url=https://evil.com HTTP/1.1
+Host: www.fluxella.in</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-3')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-3">HTTP/2 302 Found
+Location: https://evil.com
+Content-Length: 0</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Classifications -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    <span class="badge bg-secondary">CWE-601</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="issue-card" id="issue-4" data-severity="low" data-confidence="tentative">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">4</div>
+                                <div class="issue-title">Weak Cryptographic Algorithm</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-low">Low</span>
+                                <span class="badge confidence-tentative">Tentative</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>https://www.fluxella.in</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>/api/login</code>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>The application uses MD5 for password hashing, which is cryptographically weak. MD5 is vulnerable to collision attacks and can be quickly cracked using rainbow tables.</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>Use a modern password hashing algorithm like bcrypt, scrypt, or Argon2. Never use MD5, SHA1, or unsalted hashes for storing passwords.</p>
+                            </div>
+
+                            <!-- References -->
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP: Password Storage Cheat Sheet</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-4')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-4">POST /api/login HTTP/1.1
+Host: www.fluxella.in
+Content-Type: application/json
+
+{&#34;username&#34;:&#34;admin&#34;,&#34;password&#34;:&#34;password123&#34;}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-4')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-4">HTTP/2 200 OK
+Content-Type: application/json
+
+{&#34;token&#34;:&#34;5f4dcc3b5aa765d61d8327deb882cf99&#34;}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Classifications -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    <span class="badge bg-secondary">CWE-327</span>
+                                    <span class="badge bg-secondary">CWE-916</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="issue-card" id="issue-5" data-severity="info" data-confidence="firm">
+                        <!-- Issue Header (Always Visible) -->
+                        <div class="issue-header" onclick="toggleIssue(this)">
+                            <div class="issue-header-content">
+                                <div class="issue-number">5</div>
+                                <div class="issue-title">Verbose Server Headers</div>
+                            </div>
+                            <div class="issue-metadata">
+                                <span class="badge severity-info">Info</span>
+                                <span class="badge confidence-firm">Firm</span>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                        </div>
+
+                        <!-- Issue Details (Collapsible) -->
+                        <div class="issue-details" style="display: none;">
+                            <!-- Quick Info -->
+                            <div class="issue-info">
+                                <div class="info-item">
+                                    <strong>Host:</strong> <code>https://www.fluxella.in</code>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Path:</strong> <code>/</code>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Description</h6>
+                                <p>The server reveals its version information in HTTP headers, which can aid attackers in identifying known vulnerabilities specific to that version.</p>
+                            </div>
+
+                            <!-- Remediation -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Remediation</h6>
+                                <p>Configure the server to hide or minimize version information in headers. Set the &#39;Server&#39; header to a generic value like &#39;Server: WebServer&#39;.</p>
+                            </div>
+
+                            <!-- References -->
+                            <div class="issue-section">
+                                <h6 class="section-title">References</h6>
+                                <ul class="references-list">
+                                    <li><a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Server" target="_blank" rel="noopener noreferrer">OWASP: Information Disclosure</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- Request -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Request</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'request-5')">📋 Copy</button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code class="language-http" id="request-5">HEAD / HTTP/1.1
+Host: www.fluxella.in</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Response -->
+                            <div class="issue-section">
+                                <div class="subsection-header">
+                                    <h6 class="section-title">Response</h6>
+                                    <button class="btn btn-xs btn-copy" onclick="copyToClipboard(this, 'response-5')">📋 Copy</button>
+                                </div>
+                                <div class="code-block truncated">
+                                    <pre><code class="language-http" id="response-5">HTTP/2 200 OK
+Server: Vercel
+X-Powered-By: Next.js
+Content-Type: text/html</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Classifications -->
+                            <div class="issue-section">
+                                <h6 class="section-title">Classifications</h6>
+                                <div class="classifications">
+                                    <span class="badge bg-secondary">CWE-200</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification">Copied to clipboard!</div>
+
+    <!-- Hidden JSON Data for Download -->
+    <textarea id="jsonData" style="display:none;">{
+  &#34;title&#34;: &#34;WebScanPro Security Scan Report&#34;,
+  &#34;generated_at&#34;: &#34;2025-12-27T15:30:45+05:30&#34;,
+  &#34;scanner_version&#34;: &#34;WebScanPro v1.0.0&#34;,
+  &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+  &#34;path&#34;: &#34;/&#34;,
+  &#34;totals&#34;: {
+    &#34;total&#34;: 5,
+    &#34;high&#34;: 1,
+    &#34;medium&#34;: 2,
+    &#34;low&#34;: 1,
+    &#34;info&#34;: 1
+  },
+  &#34;issues&#34;: [
+    {
+      &#34;title&#34;: &#34;Frameable response (potential Clickjacking)&#34;,
+      &#34;severity&#34;: &#34;High&#34;,
+      &#34;confidence&#34;: &#34;Firm&#34;,
+      &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+      &#34;path&#34;: &#34;/&#34;,
+      &#34;parameter&#34;: null,
+      &#34;description&#34;: &#34;If a page fails to set X-Frame-Options or CSP frame-ancestors, it may be frameable via an attacker&#39;s page, allowing users to interact with it in unexpected ways. This is known as Clickjacking or UI Redressing.&#34;,
+      &#34;remediation&#34;: &#34;Return X-Frame-Options: DENY or SAMEORIGIN, or set CSP &#39;frame-ancestors&#39; appropriately. You can also configure the response header Content-Security-Policy with a value containing &#39;frame-ancestors&#39; directive set to &#39;none&#39;.&#34;,
+      &#34;request&#34;: &#34;GET / HTTP/1.1\nHost: www.fluxella.in\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\nAccept-Language: en-US,en;q=0.5\nConnection: close&#34;,
+      &#34;response&#34;: &#34;HTTP/2 200 OK\nServer: Vercel\nContent-Type: text/html; charset=UTF-8\nContent-Length: 5234\nCache-Control: public, max-age=3600\nETag: \&#34;abc123def456\&#34;\nX-Powered-By: Next.js\n\n&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;Fluxella - Smart Logistics&lt;/title&gt;\n  &lt;meta charset=\&#34;UTF-8\&#34;&gt;\n  &lt;meta name=\&#34;viewport\&#34; content=\&#34;width=device-width, initial-scale=1.0\&#34;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Welcome to Fluxella&lt;/h1&gt;\n  &lt;p&gt;Smart logistics solutions...&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;&#34;,
+      &#34;references&#34;: [
+        {
+          &#34;title&#34;: &#34;Web Security Academy: Clickjacking&#34;,
+          &#34;url&#34;: &#34;https://portswigger.net/web-security/clickjacking&#34;
+        },
+        {
+          &#34;title&#34;: &#34;MDN: X-Frame-Options&#34;,
+          &#34;url&#34;: &#34;https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options&#34;
+        },
+        {
+          &#34;title&#34;: &#34;OWASP: Clickjacking Defense Cheat Sheet&#34;,
+          &#34;url&#34;: &#34;https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html&#34;
+        }
+      ],
+      &#34;classifications&#34;: [
+        &#34;CWE-693&#34;,
+        &#34;CWE-1021&#34;,
+        &#34;CAPEC-103&#34;
+      ]
+    },
+    {
+      &#34;title&#34;: &#34;Missing Security Headers&#34;,
+      &#34;severity&#34;: &#34;Medium&#34;,
+      &#34;confidence&#34;: &#34;Firm&#34;,
+      &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+      &#34;path&#34;: &#34;/&#34;,
+      &#34;parameter&#34;: null,
+      &#34;description&#34;: &#34;The application does not set important security headers like Strict-Transport-Security, X-Content-Type-Options, and X-XSS-Protection. These headers help protect users from common web vulnerabilities.&#34;,
+      &#34;remediation&#34;: &#34;Add the following security headers to all responses:\n- Strict-Transport-Security: max-age=31536000; includeSubDomains\n- X-Content-Type-Options: nosniff\n- X-XSS-Protection: 1; mode=block\n- Content-Security-Policy: default-src &#39;self&#39;&#34;,
+      &#34;request&#34;: &#34;GET / HTTP/1.1\nHost: www.fluxella.in\nConnection: close&#34;,
+      &#34;response&#34;: &#34;HTTP/2 200 OK\nServer: Vercel\nContent-Type: text/html\n(Missing security headers)&#34;,
+      &#34;references&#34;: [
+        {
+          &#34;title&#34;: &#34;OWASP: Secure Headers Project&#34;,
+          &#34;url&#34;: &#34;https://owasp.org/www-project-secure-headers/&#34;
+        },
+        {
+          &#34;title&#34;: &#34;MDN: Security Headers&#34;,
+          &#34;url&#34;: &#34;https://developer.mozilla.org/en-US/docs/Glossary/Response_header&#34;
+        }
+      ],
+      &#34;classifications&#34;: [
+        &#34;CWE-693&#34;,
+        &#34;CWE-384&#34;
+      ]
+    },
+    {
+      &#34;title&#34;: &#34;Unvalidated Redirects and Forwards&#34;,
+      &#34;severity&#34;: &#34;Medium&#34;,
+      &#34;confidence&#34;: &#34;Tentative&#34;,
+      &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+      &#34;path&#34;: &#34;/redirect&#34;,
+      &#34;parameter&#34;: &#34;url&#34;,
+      &#34;description&#34;: &#34;The application accepts a &#39;url&#39; parameter and redirects users to that URL without validating that it is a legitimate destination. An attacker can craft a redirect to a malicious site.&#34;,
+      &#34;remediation&#34;: &#34;Implement a whitelist of allowed redirect destinations. Validate that the &#39;url&#39; parameter matches one of the allowed destinations before redirecting.&#34;,
+      &#34;request&#34;: &#34;GET /redirect?url=https://evil.com HTTP/1.1\nHost: www.fluxella.in&#34;,
+      &#34;response&#34;: &#34;HTTP/2 302 Found\nLocation: https://evil.com\nContent-Length: 0&#34;,
+      &#34;references&#34;: [
+        {
+          &#34;title&#34;: &#34;OWASP: Unvalidated Redirects and Forwards&#34;,
+          &#34;url&#34;: &#34;https://owasp.org/www-community/attacks/Open_Redirect&#34;
+        }
+      ],
+      &#34;classifications&#34;: [
+        &#34;CWE-601&#34;
+      ]
+    },
+    {
+      &#34;title&#34;: &#34;Weak Cryptographic Algorithm&#34;,
+      &#34;severity&#34;: &#34;Low&#34;,
+      &#34;confidence&#34;: &#34;Tentative&#34;,
+      &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+      &#34;path&#34;: &#34;/api/login&#34;,
+      &#34;parameter&#34;: null,
+      &#34;description&#34;: &#34;The application uses MD5 for password hashing, which is cryptographically weak. MD5 is vulnerable to collision attacks and can be quickly cracked using rainbow tables.&#34;,
+      &#34;remediation&#34;: &#34;Use a modern password hashing algorithm like bcrypt, scrypt, or Argon2. Never use MD5, SHA1, or unsalted hashes for storing passwords.&#34;,
+      &#34;request&#34;: &#34;POST /api/login HTTP/1.1\nHost: www.fluxella.in\nContent-Type: application/json\n\n{\&#34;username\&#34;:\&#34;admin\&#34;,\&#34;password\&#34;:\&#34;password123\&#34;}&#34;,
+      &#34;response&#34;: &#34;HTTP/2 200 OK\nContent-Type: application/json\n\n{\&#34;token\&#34;:\&#34;5f4dcc3b5aa765d61d8327deb882cf99\&#34;}&#34;,
+      &#34;references&#34;: [
+        {
+          &#34;title&#34;: &#34;OWASP: Password Storage Cheat Sheet&#34;,
+          &#34;url&#34;: &#34;https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html&#34;
+        }
+      ],
+      &#34;classifications&#34;: [
+        &#34;CWE-327&#34;,
+        &#34;CWE-916&#34;
+      ]
+    },
+    {
+      &#34;title&#34;: &#34;Verbose Server Headers&#34;,
+      &#34;severity&#34;: &#34;Info&#34;,
+      &#34;confidence&#34;: &#34;Firm&#34;,
+      &#34;host&#34;: &#34;https://www.fluxella.in&#34;,
+      &#34;path&#34;: &#34;/&#34;,
+      &#34;parameter&#34;: null,
+      &#34;description&#34;: &#34;The server reveals its version information in HTTP headers, which can aid attackers in identifying known vulnerabilities specific to that version.&#34;,
+      &#34;remediation&#34;: &#34;Configure the server to hide or minimize version information in headers. Set the &#39;Server&#39; header to a generic value like &#39;Server: WebServer&#39;.&#34;,
+      &#34;request&#34;: &#34;HEAD / HTTP/1.1\nHost: www.fluxella.in&#34;,
+      &#34;response&#34;: &#34;HTTP/2 200 OK\nServer: Vercel\nX-Powered-By: Next.js\nContent-Type: text/html&#34;,
+      &#34;references&#34;: [
+        {
+          &#34;title&#34;: &#34;OWASP: Information Disclosure&#34;,
+          &#34;url&#34;: &#34;https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Server&#34;
+        }
+      ],
+      &#34;classifications&#34;: [
+        &#34;CWE-200&#34;
+      ]
+    }
+  ]
+}</textarea>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Highlight.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Report JS -->
+    <script src="../static/js/report.js"></script>
+
+    <script>
+        // Data for Chart
+        const chartData = {
+            labels: ['High', 'Medium', 'Low', 'Info'],
+            data: [1, 2, 1, 1]
+        };
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart(chartData);
+            highlightCode();
+        });
+    </script>
+</body>
+</html>
